@@ -12,10 +12,21 @@ Under ./config/PandaTNTFusion.json
 
 ```
 {
-  "MaxTNTPrimed": 200
+  "MaxTNTPrimed": 200,
+  "BigBlastTNT": 16,
+  "BigBlastRadius": 16,
+  "HardMaxTNTPrimed": 400,
+  "MaxExplosionWorkPerTick": 100000,
+  "FastProjectileSpeed": 32.0,
+  "MaxProjectileChunkLoads": 4096
 }
 ```
-Set the max amount of TNT primed in an area before they start to attempt to combine with enarby explosions
+- `MaxTNTPrimed`: primed TNT in the world before chained blasts start combining into nearby TNT
+- `BigBlastTNT` / `BigBlastRadius`: over `MaxTNTPrimed`, only blasts with this much TNT this close get combined
+- `HardMaxTNTPrimed`: past this, every chained blast gets combined
+- `MaxExplosionWorkPerTick`: TNT explosion work allowed in one tick, counted as entities in reach of each blast. Once it is used up, the rest of the TNT due that tick waits for the next one. Thousands of TNT going off in one tick no longer freezes or crashes the server; anything under the limit (about 300 stacked TNT) explodes exactly as vanilla
+- `FastProjectileSpeed`: projectiles faster than this (blocks per tick) whose path crosses unloaded chunks wait in place while those chunks load in the background, then move exactly as vanilla, instead of loading every chunk on the way in one tick
+- `MaxProjectileChunkLoads`: a fast projectile whose path needs more unloaded chunks than this is removed, since loading that many at once runs the server out of memory
 
 ## Try it out
 `hardcoreanarchy.gay`   (Deathban Anarchy)  

@@ -20,6 +20,15 @@ public class PandaTNTConfig {
     public static int BigBlastRadius = 16;
     // Past this every chained TNT is cut down, so many small blasts spread out can't add up without limit
     public static int HardMaxTNTPrimed;
+    // Explosion work allowed per tick, counted as entities in reach of each TNT blast. Past it, the rest of the
+    // TNT waits a tick, so thousands of TNT going off at once can't freeze or crash the server. Under it, nothing changes
+    public static int MaxExplosionWorkPerTick = 100000;
+    // Projectiles faster than this (blocks per tick) whose path crosses unloaded chunks wait while those chunks
+    // load in the background, then move exactly as vanilla. Stops pearl cannons freezing the server on chunk loads
+    public static double FastProjectileSpeed = 32.0;
+    // A fast projectile whose path needs more unloaded chunks than this is removed instead: loading that many at once
+    // (a pearl cannon fired low at hundreds of thousands of blocks per tick needs ~14k) runs the server out of memory
+    public static int MaxProjectileChunkLoads = 4096;
 
 
     public static void loadOrGenerateConfig() {
@@ -38,7 +47,12 @@ public class PandaTNTConfig {
                     if (json.has("BigBlastTNT")) BigBlastTNT = json.get("BigBlastTNT").getAsInt();
                     if (json.has("BigBlastRadius")) BigBlastRadius = json.get("BigBlastRadius").getAsInt();
                     if (json.has("HardMaxTNTPrimed")) HardMaxTNTPrimed = json.get("HardMaxTNTPrimed").getAsInt();
-                    if (!json.has("BigBlastTNT") || !json.has("BigBlastRadius") || !json.has("HardMaxTNTPrimed")) {
+                    if (json.has("MaxExplosionWorkPerTick")) MaxExplosionWorkPerTick = json.get("MaxExplosionWorkPerTick").getAsInt();
+                    if (json.has("FastProjectileSpeed")) FastProjectileSpeed = json.get("FastProjectileSpeed").getAsDouble();
+                    if (json.has("MaxProjectileChunkLoads")) MaxProjectileChunkLoads = json.get("MaxProjectileChunkLoads").getAsInt();
+                    if (!json.has("BigBlastTNT") || !json.has("BigBlastRadius") || !json.has("HardMaxTNTPrimed")
+                            || !json.has("MaxExplosionWorkPerTick") || !json.has("FastProjectileSpeed")
+                            || !json.has("MaxProjectileChunkLoads")) {
                         generateConfig();
                     }
                 } else if (json.has("MaxTNNTPrimed")) {
@@ -67,6 +81,9 @@ public class PandaTNTConfig {
         json.addProperty("BigBlastTNT", BigBlastTNT);
         json.addProperty("BigBlastRadius", BigBlastRadius);
         json.addProperty("HardMaxTNTPrimed", HardMaxTNTPrimed);
+        json.addProperty("MaxExplosionWorkPerTick", MaxExplosionWorkPerTick);
+        json.addProperty("FastProjectileSpeed", FastProjectileSpeed);
+        json.addProperty("MaxProjectileChunkLoads", MaxProjectileChunkLoads);
 
         try (FileWriter writer = new FileWriter(CONFIG_FILE)) {
             GSON.toJson(json, writer);

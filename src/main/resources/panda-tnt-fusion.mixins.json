@@ -4,7 +4,11 @@
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
 		"TNTBlockMixin",
-		"TNTEntityMixin"
+		"TNTEntityMixin",
+		"TNTTickMixin",
+		"ThrowableProjectileGuardMixin",
+		"ArrowGuardMixin",
+		"HurtingProjectileGuardMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
